@@ -361822,7 +361822,15 @@
       }
     },
     "Original message unavailable · packet %@" : {
-      "comment" : "Text shown above a reply when the original message is unavailable. %@ is the unsigned decimal packet ID."
+      "comment" : "Text shown above a reply when the original message is unavailable. %@ is the unsigned decimal packet ID.",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oryginalna wiadomość niedostępna · pakiet %@"
+          }
+        }
+      }
     },
     "OS Log Entry Details" : {
       "localizations" : {
@@ -387378,7 +387386,15 @@
       }
     },
     "Reply to a message that isn't available. Double-tap to copy its packet ID." : {
-      "comment" : "VoiceOver: label for a reply whose original message is unavailable. Double-tap copies its packet ID."
+      "comment" : "VoiceOver: label for a reply whose original message is unavailable. Double-tap copies its packet ID.",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odpowiedź na niedostępną wiadomość. Stuknij dwukrotnie, aby skopiować numer jej pakietu."
+          }
+        }
+      }
     },
     "Replying to: %@" : {
       "comment" : "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text",
