@@ -104,6 +104,20 @@ struct ChannelMessageRow: View {
 			
 			// Reply Message Block
 			if message.replyID > 0 {
+				let replyPacketID = String(UInt32(truncatingIfNeeded: message.replyID))
+				let unavailableReplyText = String(
+					localized: "Original message unavailable · packet \(replyPacketID)",
+					comment: "Text shown above a reply when the original message is unavailable. %@ is the unsigned decimal packet ID."
+				)
+				let replyAccessibilityLabel = replyMessage.map {
+					String(
+						localized: "Replying to: \($0.displayedPayload)",
+						comment: "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text"
+					)
+				} ?? String(
+					localized: "Reply to a message that isn't available",
+					comment: "VoiceOver: label for a reply whose original message is unavailable. Does not include the packet ID."
+				)
 				HStack {
 					Spacer(minLength: isCurrentUser ? 50 : 0)
 					
@@ -126,14 +140,17 @@ struct ChannelMessageRow: View {
 							}
 						}
 					} label: {
-						Text(replyMessage?.displayedPayload ?? "EMPTY MESSAGE").foregroundColor(.accentColor).font(.caption2)
+						Text(replyMessage?.displayedPayload ?? unavailableReplyText)
+							.foregroundColor(.accentColor).font(.caption2)
+							.italic(replyMessage == nil)
 							.padding(10)
 							.overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.blue, lineWidth: 0.5))
 						Image(systemName: "arrowshape.turn.up.left.fill")
 							.symbolRenderingMode(.hierarchical).imageScale(.large)
 							.foregroundColor(.accentColor).padding(.trailing)
 					}
-					.accessibilityLabel(String(localized: "Replying to: \(replyMessage?.displayedPayload ?? "EMPTY MESSAGE")", comment: "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text"))
+					.accessibilityLabel(replyAccessibilityLabel)
+					.disabled(replyMessage == nil)
 					if !isCurrentUser { Spacer(minLength: 50) }
 				}
 			}

@@ -361821,6 +361821,9 @@
         }
       }
     },
+    "Original message unavailable · packet %@" : {
+      "comment" : "Text shown above a reply when the original message is unavailable. %@ is the unsigned decimal packet ID."
+    },
     "OS Log Entry Details" : {
       "localizations" : {
         "da" : {
@@ -387373,6 +387376,9 @@
           }
         }
       }
+    },
+    "Reply to a message that isn't available" : {
+      "comment" : "VoiceOver: label for a reply whose original message is unavailable. Does not include the packet ID."
     },
     "Replying to: %@" : {
       "comment" : "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text",
