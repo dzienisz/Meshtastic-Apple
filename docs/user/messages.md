@@ -113,6 +113,8 @@ When someone reacts to a message, you get a notification such as **Alice reacted
 
 Reaction alerts follow the same notification settings as the messages they react to: muting a channel, a sender, or channel message notifications silences their reactions too.
 
+If someone replies to a message your radio never received, the reply still shows a reply header, reading **Original message unavailable · packet 1518731312**. The number is the packet ID of the original message, the same decimal ID that mesh map and statistics sites list, so you can look it up there.
+
 ---
 
 {: .tip }
