@@ -387377,8 +387377,8 @@
         }
       }
     },
-    "Reply to a message that isn't available" : {
-      "comment" : "VoiceOver: label for a reply whose original message is unavailable. Does not include the packet ID."
+    "Reply to a message that isn't available. Double-tap to copy its packet ID." : {
+      "comment" : "VoiceOver: label for a reply whose original message is unavailable. Double-tap copies its packet ID."
     },
     "Replying to: %@" : {
       "comment" : "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text",

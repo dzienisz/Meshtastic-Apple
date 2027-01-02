@@ -118,14 +118,16 @@ struct UserMessageRow: View {
 						comment: "VoiceOver: button that jumps to the quoted message being replied to. %@ is the quoted text"
 					)
 				} ?? String(
-					localized: "Reply to a message that isn't available",
-					comment: "VoiceOver: label for a reply whose original message is unavailable. Does not include the packet ID."
+					localized: "Reply to a message that isn't available. Double-tap to copy its packet ID.",
+					comment: "VoiceOver: label for a reply whose original message is unavailable. Double-tap copies its packet ID."
 				)
 				HStack {
 					Spacer(minLength: isCurrentUser ? 50 : 0)
 					
 					Button {
-						if let messageNum = replyMessage?.messageId {
+						if replyMessage == nil {
+							UIPasteboard.general.string = replyPacketID
+						} else if let messageNum = replyMessage?.messageId {
 							withAnimation(.easeInOut(duration: 0.5)) {
 								messageToHighlight = messageNum
 							}
@@ -155,7 +157,6 @@ struct UserMessageRow: View {
 						.overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.blue, lineWidth: 0.5))
 					}
 					.accessibilityLabel(replyAccessibilityLabel)
-					.disabled(replyMessage == nil)
 					if !isCurrentUser { Spacer(minLength: 50) }
 				}
 			}
